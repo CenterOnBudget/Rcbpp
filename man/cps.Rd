@@ -6,7 +6,8 @@
 \alias{cps_unzapped}
 \title{Toy CPS ASEC microdata}
 \format{
-\code{cps} is a data frame 200 rows and 8 columns, all numeric:
+\code{cps} is a data frame with
+200 rows and 8 columns, all numeric:
 \describe{
 \item{h_seq}{Household/GQ ID}
 \item{pppos}{Person ID}
@@ -18,8 +19,8 @@
 \item{marsupwt}{Person weight}
 }
 
-\code{cps_unzapped} is a data frame 200 rows and 8 columns, exactly as
-imported by \link[haven:read_dta]{haven::read_dta} from CBPP's datasets library:
+\code{cps_unzapped} is a data frame with 200 rows and 8 columns, exactly
+as imported by \link[haven:read_dta]{haven::read_dta} from CBPP's datasets library:
 \describe{
 \item{h_seq}{Household sequence number}
 \item{pppos}{Person ID}
@@ -32,7 +33,7 @@ imported by \link[haven:read_dta]{haven::read_dta} from CBPP's datasets library:
 }
 }
 \source{
-U.S. Census Bureau's March 2024 Current Population Survey Annual
+U.S. Census Bureau's March 2026 Current Population Survey Annual
 Social and Economic Supplement microdata, via CBPP datasets library
 }
 \usage{
@@ -50,6 +51,8 @@ format file, with labels intact.
 }
 \examples{
 cps
+
+library(haven)
 cps_unzapped
 
 }

@@ -18,8 +18,8 @@ A data frame with 2 columns:
 cpi_u_rs
 }
 \description{
-A dataset containing all available R-CPI-U-RS (formerly known as CPI-U-RS)
-calendar year averages.
+A dataset containing R-CPI-U-RS (formerly known as CPI-U-RS) calendar year
+averages.
 }
 \examples{
 cpi_u_rs

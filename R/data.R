@@ -21,8 +21,8 @@
 
 #' CPI-U-RS
 #'
-#' A dataset containing all available R-CPI-U-RS (formerly known as CPI-U-RS)
-#' calendar year averages.
+#' A dataset containing R-CPI-U-RS (formerly known as CPI-U-RS) calendar year
+#' averages.
 #'
 #' @format A data frame with 2 columns:
 #' \describe{
@@ -46,7 +46,7 @@
 #' \describe{
 #'   \item{serialno}{Household/GQ ID}
 #'   \item{sporder}{Person ID}
-#'   \item{st}{State FIPS code (character)}
+#'   \item{state}{State FIPS code (character)}
 #'   \item{agep}{Age}
 #'   \item{rac1p}{Race recode}
 #'   \item{hisp}{Hispanic origin recode}
@@ -55,7 +55,7 @@
 #'   \item{pwgtp}{Person weight}
 #' }
 #'
-#' @source U.S. Census Bureau's 2023 American Community Survey 1-year PUMS, via
+#' @source U.S. Census Bureau's 2024 American Community Survey 1-year PUMS, via
 #'   CBPP datasets library (parquet format)
 #'
 #' @examples
@@ -70,16 +70,19 @@
 #' format file, with labels intact.
 #' - In `cps`, all variables are numeric (a "zapped" version of `cps_unzapped`).
 #'
-#' @source U.S. Census Bureau's March 2024 Current Population Survey Annual
+#' @source U.S. Census Bureau's March 2026 Current Population Survey Annual
 #' Social and Economic Supplement microdata, via CBPP datasets library
 #'
 #' @seealso [zap_stata()]
 #'
 #' @examples
 #' cps
+#'
+#' library(haven)
 #' cps_unzapped
 #'
-#' @format `cps` is a data frame 200 rows and 8 columns, all numeric:
+#' @format `cps` is a data frame with
+#' 200 rows and 8 columns, all numeric:
 #' \describe{
 #'   \item{h_seq}{Household/GQ ID}
 #'   \item{pppos}{Person ID}
@@ -93,8 +96,8 @@
 
 "cps"
 
-#' @format `cps_unzapped` is a data frame 200 rows and 8 columns, exactly as
-#'   imported by [haven::read_dta] from CBPP's datasets library:
+#' @format `cps_unzapped` is a data frame with 200 rows and 8 columns, exactly
+#'    as imported by [haven::read_dta] from CBPP's datasets library:
 #' \describe{
 #'   \item{h_seq}{Household sequence number}
 #'   \item{pppos}{Person ID}

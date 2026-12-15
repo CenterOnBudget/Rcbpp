@@ -9,7 +9,7 @@ A data frame 200 rows and 9 columns:
 \describe{
 \item{serialno}{Household/GQ ID}
 \item{sporder}{Person ID}
-\item{st}{State FIPS code (character)}
+\item{state}{State FIPS code (character)}
 \item{agep}{Age}
 \item{rac1p}{Race recode}
 \item{hisp}{Hispanic origin recode}
@@ -19,7 +19,7 @@ A data frame 200 rows and 9 columns:
 }
 }
 \source{
-U.S. Census Bureau's 2023 American Community Survey 1-year PUMS, via
+U.S. Census Bureau's 2024 American Community Survey 1-year PUMS, via
 CBPP datasets library (parquet format)
 }
 \usage{
