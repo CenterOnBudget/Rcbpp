@@ -15,7 +15,7 @@
 #'
 #' @returns The input data frame sans Stata attributes.
 #'
-#' @seealso [haven::zap_label()] and friends
+#' @seealso [haven::zap_meta()], [haven::zap_label()]
 #'
 #' @examples
 #' library(haven)
@@ -43,6 +43,9 @@ zap_stata <- function(data, df = deprecated()) {
 
   attr(data, "notes") <- NULL
   attr(data, "label") <- NULL
+  attr(data, "creation_timestamp") <- NULL
+  attr(data, "modified_timestamp") <- NULL
+  attr(data, "haven_meta") <- NULL
 
   data[] <- lapply(data, zap_stata_vec)
   data
@@ -59,6 +62,8 @@ zap_stata_vec <- function(x) {
   attr(x, "label") <- NULL
   attr(x, "format.stata") <- NULL
   attr(x, "display_width") <- NULL
+  attr(x, "width") <- NULL
+  attr(x, "haven_meta") <- NULL
 
   x
 }

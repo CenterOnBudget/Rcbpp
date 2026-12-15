@@ -32,7 +32,7 @@
 
 -   `wt_quantile()` now always returns a vector of length `n - 1`. Previously, if either `x` or `wt` contained `NA` values, the result would be the single value `NA`.
 
--   `zap_stata()`'s `df` argument has been renamed `data` for consistency with other functions.
+-   `zap_stata()` now also removes the [metadata attribute new in haven 2.6.0](https://opensource.posit.co/blog/2026-12-02_haven-2-6-0/). The `df` argument has been renamed `data` for consistency with other functions.
 
 -   `do_stata()` now invisibly returns the path to the Stata `.do` file.
 

@@ -39,5 +39,5 @@ attr(cps_zapped, "label")
 
 }
 \seealso{
-\code{\link[haven:zap_label]{haven::zap_label()}} and friends
+\code{\link[haven:zap_meta]{haven::zap_meta()}}, \code{\link[haven:zap_label]{haven::zap_label()}}
 }
