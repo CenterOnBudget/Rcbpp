@@ -38,7 +38,7 @@
 
 ## Lifecycle changes
 
--   Rcbpp now requires R \>= 4.1, and will follow the [tidyverse's R version support policy](https://www.tidyverse.org/blog/2019/04/r-version-support/) going forward.
+-   Rcbpp now requires R \>= 4.2, and will follow the [tidyverse's R version support policy](https://www.tidyverse.org/blog/2019/04/r-version-support/) going forward.
 
 -   Added cli, dplyr, fs, lifecycle, rlang, stats, and tibble to imports. As Rcbpp users likely already have the tidyverse installed, Rcbpp will not incur increased installation costs in most cases.
 
