@@ -4,7 +4,7 @@
 \alias{sp_path}
 \alias{sp_data_path}
 \alias{od_path}
-\title{Create a path within SharePoint and OneDrive directories}
+\title{Create a path within synced SharePoint and OneDrive directories}
 \usage{
 sp_path(...)
 
@@ -22,16 +22,16 @@ A character vector of paths.
 Each of these functions constructs a path within synced OneDrive or
 SharePoint directories.
 \itemize{
-\item \code{sp_path()} constructs a path to the user's SharePoint directory.
 \item \code{od_path()} constructs a path to the user's OneDrive directory.
+\item \code{sp_path()} constructs a path to the user's SharePoint directory.
 \item \code{sp_data_path()} is used to construct paths to datasets library folders
 within the user's SharePoint directory. For example, \code{sp_data_path("ACS", "2023")} is equivalent to \code{sp_path("Datasets - ACS", "2023")}
 }
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+\dontshow{if (FALSE) withAutoprint(\{ # examplesIf}
+od_path("my_folder", "my_file.csv")
 sp_path()
-od_path("my_folder/my_file.csv")
 sp_data_path("CPS-BASIC", "2023", paste0(tolower(month.abb), "23pub.dta"))
 \dontshow{\}) # examplesIf}
 }

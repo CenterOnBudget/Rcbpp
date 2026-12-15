@@ -29,9 +29,9 @@
 #' @export
 
 fct_statefips <- function(
-    x,
-    labels = c("name", "abbrv"),
-    drop_unused_levels = FALSE
+  x,
+  labels = c("name", "abbrv"),
+  drop_unused_levels = FALSE
 ) {
   labels <- rlang::arg_match(labels)
 

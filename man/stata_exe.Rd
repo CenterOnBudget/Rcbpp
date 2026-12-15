@@ -20,6 +20,6 @@ your \code{.Renviron} file}
 
 This function is deprecated as we no longer want to programmatically modify
 the user's \code{.Renviron}. Instead, users may seamlessly edit \code{.Renviron} with
-\code{\link[usethis:edit]{usethis::edit_r_environ()}}.
+\code{\link[usethis:edit_r_environ]{usethis::edit_r_environ()}}.
 }
 \keyword{internal}

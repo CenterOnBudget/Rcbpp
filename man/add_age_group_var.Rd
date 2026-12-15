@@ -45,7 +45,7 @@ acs |>
   select(agep) |>
   add_age_group_var(dataset = "acs")
 
-cps \%>\%
+cps |>
   select(a_age) |>
   add_age_group_var(dataset = "cps_asec", name = agecat3)
 

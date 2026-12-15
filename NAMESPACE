@@ -20,7 +20,11 @@ export(wt_quantile_df)
 export(wt_sum)
 export(zap_stata)
 importFrom(lifecycle,deprecated)
-importFrom(rlang,":=")
-importFrom(rlang,.data)
-importFrom(stats,complete.cases)
-importFrom(stats,weighted.mean)
+importFrom(rlang,
+  ":=",
+  .data
+)
+importFrom(stats,
+  complete.cases,
+  weighted.mean
+)

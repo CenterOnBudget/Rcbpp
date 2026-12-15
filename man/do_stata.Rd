@@ -27,7 +27,7 @@ Path to the Stata \code{.do} file, invisibly.
 \code{do_stata()} needs to know the location of your Stata executable. To avoid
 supplying the path to every time, add a STATA_EXE environment variable to
 your \code{.Renviron} file. For example, \code{STATA_EXE='C:/Program Files/Stata18/StataMP-64.exe'}. (Tip: open your \code{.Renviron} with
-\code{\link[usethis:edit]{usethis::edit_r_environ()}}.)
+\code{\link[usethis:edit_r_environ]{usethis::edit_r_environ()}}.)
 }
 
 \subsection{Log file and Stata errors}{
