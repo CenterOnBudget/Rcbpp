@@ -6,6 +6,8 @@
 \alias{Rcbpp-package}
 \title{Rcbpp: Useful R Functions for CBPP Researchers}
 \description{
+\if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
+
 Useful R functions for CBPP researchers.
 }
 \seealso{
@@ -21,6 +23,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Claire Zippel \email{czippel@cbpp.org}
   \item Matt Saenz
 }
 
