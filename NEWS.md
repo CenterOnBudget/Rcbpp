@@ -20,6 +20,8 @@
 
 -   New function `wt_quantile_df()` is a version of `wt_quantile()` suitable for use with `dplyr::reframe()`. It returns a data frame with two columns, `prob` for the probability and `val` for the sample quantile of `x` corresponding to `prob`.
 
+-   New function `wt_xtile()` categorizes a numeric vector according to its weighted sample quantiles. It is the R equivalent of Stata's `xtile`.
+
 ## Built-in datasets
 
 -   `cpi_u_rs` now contains rows for 2024 and 2025.

@@ -18,6 +18,7 @@ export(wt_median)
 export(wt_quantile)
 export(wt_quantile_df)
 export(wt_sum)
+export(wt_xtile)
 export(zap_stata)
 importFrom(lifecycle,deprecated)
 importFrom(rlang,
