@@ -1,27 +1,42 @@
 url: https://centeronbudget.github.io/Rcbpp/
+
 template:
+
   bootstrap: 5
+  theme: a11y-light
+  bslib:
+    primary: '#176362'
+    base_font:
+      google: Red Hat Display
+    heading_font:
+      google: Figtree
+    code_font:
+      google: Source Code Pro
+
+  math-rendering: mathjax
+
+  navbar:
+    bg: primary
+    fg: light
+
 reference:
-- title: "Microdata Helpers"
-  desc: "For ACS, CPS ASEC, and basic monthly CPS microdata"
-  contents:
-  - make_age_group_var
-  - make_race_eth_var
-  - wt_stats
-- title: "CBPP Shared Drives"
-  contents:
-  - sp_path
-  - sp_data
-- title: "Stata Synergy"
-  contents:
-  - do_stata
-  - stata_exe
-  - zap_stata
-- title: "State Codes"
-  contents:
-  - state_fips
-  - fct_statefips
-- title: "Built in Datasets"
-  contents:
-  - cpi_u_rs
-  - state_fips
+
+  - title: Weighted statistics
+    contents: starts_with("wt_")
+  - title: Synced file paths
+    contents: ends_with("_path")
+  - title: FIPS code helpers
+    contents:
+    - fct_statefips
+    - state_fips
+  - title: Stata helpers
+    contents:
+    - do_stata
+    - zap_stata
+  - title: ACS and CPS microdata utilities
+    contents: starts_with("add_")
+  - title: Built-in datasets
+    contents: has_keyword("datasets")
+  - title: Deprecated functions
+    contents: has_lifecycle("deprecated")
+
