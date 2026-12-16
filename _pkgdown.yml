@@ -1,0 +1,42 @@
+url: https://centeronbudget.github.io/Rcbpp/
+
+template:
+
+  bootstrap: 5
+  theme: a11y-light
+  bslib:
+    primary: '#176362'
+    base_font:
+      google: Red Hat Display
+    heading_font:
+      google: Figtree
+    code_font:
+      google: Source Code Pro
+
+  math-rendering: mathjax
+
+  navbar:
+    bg: primary
+    fg: light
+
+reference:
+
+  - title: Weighted statistics
+    contents: starts_with("wt_")
+  - title: Synced file paths
+    contents: ends_with("_path")
+  - title: FIPS code helpers
+    contents:
+    - fct_statefips
+    - state_fips
+  - title: Stata helpers
+    contents:
+    - do_stata
+    - zap_stata
+  - title: ACS and CPS microdata utilities
+    contents: starts_with("add_")
+  - title: Built-in datasets
+    contents: has_keyword("datasets")
+  - title: Deprecated functions
+    contents: has_lifecycle("deprecated")
+
