@@ -1,4 +1,4 @@
-#' Compute weighted statistics
+#' Compute weighted summary statistics
 #'
 #' @description
 #' - `wt_mean()` produces the weighted arithmetic mean.
@@ -18,11 +18,9 @@
 #'   - `n`: A single integer giving the number of quantiles.
 #'   - `probs`: A numeric vector of probabilities with values greater than 0 and
 #'   less than 1.
-#' @param names If `TRUE`, the result will have names of the form specified in
-#'   `names_format`.
-#' @param names_format A function or formula to transform the probabilities into
-#'   a vector of names. Default is `\(p) paste0(round(p * 100, 1), "%")`. Only
-#'   used when `names` is `TRUE`.
+#' @param names Either `TRUE`, `FALSE`, or a function or formula to transform
+#'   the probabilities into a vector of names. If `TRUE`, the result will have
+#'   names of same form as the names attribute returned by [stats::quantile()].
 #'
 #' @returns
 #' - `wt_sum()`, `wt_mean()`, and `wt_median()`: A numeric vector of length one.
@@ -46,7 +44,7 @@
 #' Hyndman, R. J. and Fan, Y. (1996) Sample quantiles in statistical packages,
 #' American Statistician 50, 361–365. doi:10.2307/2684934.
 #'
-#' StataCorp (2023) pctile — Create variable containing percentile, Stata 18
+#' StataCorp (2025) pctile — Create variable containing percentiles, Stata 18
 #' Base Reference Manual, College Station, TX: Stata Press.
 #'
 #' @examples
@@ -110,20 +108,19 @@ wt_median <- function(x, wt, na.rm = FALSE) {
 #' @rdname wt_stats
 #' @export
 wt_quantile <- function(
-    x,
-    wt,
-    n,
-    probs,
-    na.rm = FALSE,
-    names = TRUE,
-    names_format = \(p) paste0(round(p * 100), "%")
+  x,
+  wt,
+  n,
+  probs,
+  na.rm = FALSE,
+  names = TRUE
 ) {
   rlang::check_exclusive(n, probs)
 
   if (!missing(probs)) {
     if (
       !is.numeric(probs) ||
-      any(probs >= 1, probs <= 0, is.na(probs), is.null(probs), na.rm = TRUE)
+        any(probs >= 1, probs <= 0, is.na(probs), is.null(probs), na.rm = TRUE)
     ) {
       cli::cli_abort(
         "{.arg probs} must be a numeric vector with values greater than 0 and less than 1"
@@ -137,6 +134,17 @@ wt_quantile <- function(
   }
 
   check_wt_inputs(x, wt, na.rm)
+
+  user_supplied_names_format <- rlang::is_formula(names) |
+    rlang::is_function(names)
+
+  if (!(rlang::is_bool(names) | user_supplied_names_format)) {
+    rlang::stop_input_type(
+      names,
+      "`TRUE`, `FALSE`, or a function or formula",
+      show_value = FALSE
+    )
+  }
 
   if (is.logical(x)) {
     x <- as.integer(x)
@@ -153,7 +161,7 @@ wt_quantile <- function(
   q <- vector(mode = "numeric", length = length(probs))
 
   # Don't bother proceeding if there are NAs in x or wt; result will be NA
-  any_missing <- any(is.na(x), is.na(wt))
+  any_missing <- anyNA(x) | anyNA(wt)
   if (any_missing) {
     q[] <- NA
   }
@@ -187,15 +195,20 @@ wt_quantile <- function(
     }
   }
 
-  if (names) {
-    names_format <- rlang::as_function(names_format)
+  if (!rlang::is_false(names)) {
+    # Make names with default function
+    if (rlang::is_true(names)) {
+      nms <- format_probs(probs)
+    }
 
-    nms <- names_format(probs)
-
-    if (length(nms) != length(probs)) {
-      cli::cli_abort(
-        "{.arg names_format} must return a vector the same length as {.arg probs}"
-      )
+    # Make names with user-specified function
+    if (user_supplied_names_format) {
+      nms <- rlang::as_function(names)(probs)
+      if (!rlang::is_character(nms, n = length(probs))) {
+        cli::cli_abort(
+          "{.arg names} functions must return a character vector the same length as {.arg probs}"
+        )
+      }
     }
 
     names(q) <- nms
@@ -207,17 +220,22 @@ wt_quantile <- function(
 
 #' @rdname wt_stats
 #' @export
-wt_quantile_df <- function(x, wt, n, probs, na.rm = FALSE) {
+wt_quantile_df <- function(x, wt, n, probs, na.rm = FALSE, names = TRUE) {
   quantiles <- wt_quantile(
     x = x,
     wt = wt,
     n = n,
     probs = probs,
     na.rm = na.rm,
-    names = FALSE
+    names = names
   )
 
-  if (!rlang::is_missing(n)) {
+  if (!rlang::is_false(names)) {
+    probs <- names(quantiles)
+    quantiles <- unname(quantiles)
+  }
+
+  if (rlang::is_false(names) & !rlang::is_missing(n)) {
     probs <- seq_len(n - 1) / n
   }
 
@@ -229,18 +247,22 @@ wt_quantile_df <- function(x, wt, n, probs, na.rm = FALSE) {
 
 
 check_wt_inputs <- function(x, wt, na.rm, call = rlang::caller_env()) {
+  rlang::check_bool(na.rm, call = call)
+
   if (!(is.numeric(x) || rlang::is_logical(x))) {
     rlang::stop_input_type(
       x,
       c("a numeric vector", "a logical vector"),
-      show_value = FALSE
+      show_value = FALSE,
+      call = call
     )
   }
   if (!is.numeric(wt)) {
     rlang::stop_input_type(
       x,
       "a numeric vector",
-      show_value = FALSE
+      show_value = FALSE,
+      call = call
     )
   }
   if (length(x) != length(wt)) {
@@ -250,21 +272,26 @@ check_wt_inputs <- function(x, wt, na.rm, call = rlang::caller_env()) {
     )
   }
   if (any(wt[!is.na(wt)] < 0)) {
-    cli::cli_abort(
-      "{.arg wt} may not contain negative values",
-      call = call
-    )
+    cli::cli_abort("{.arg wt} may not contain negative values", call = call)
   }
   if (!na.rm) {
-    x_has_na <- any(is.na(x))
-    wt_has_na <- any(is.na(wt))
+    x_has_na <- anyNA(x)
+    wt_has_na <- anyNA(wt)
     na_args <- c("x", "wt")[c(x_has_na, wt_has_na)]
 
     if (x_has_na || wt_has_na) {
-      cli::cli_warn(c(
-        "{.arg {na_args}} contain{?s/} missing values; result will be `NA`",
-        "i" = "Set {.arg na.rm = TRUE} to remove cases with `NA` values in {.arg x} or {.arg wt}"
-      ))
+      cli::cli_warn(
+        c(
+          "{.arg {na_args}} contain{?s/} missing values; result will be `NA`",
+          "i" = "Use {.arg na.rm = TRUE} to remove cases with `NA` values in {.arg x} or {.arg wt}"
+        ),
+        call = call
+      )
     }
   }
+}
+
+
+format_probs <- function(probs) {
+  paste0(formatC(probs * 100, format = "fg", width = 1, digits = 7), "%")
 }

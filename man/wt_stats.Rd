@@ -7,7 +7,7 @@
 \alias{wt_median}
 \alias{wt_quantile}
 \alias{wt_quantile_df}
-\title{Compute weighted statistics}
+\title{Compute weighted summary statistics}
 \usage{
 wt_sum(x, wt, na.rm = FALSE)
 
@@ -15,17 +15,9 @@ wt_mean(x, wt, na.rm = FALSE)
 
 wt_median(x, wt, na.rm = FALSE)
 
-wt_quantile(
-  x,
-  wt,
-  n,
-  probs,
-  na.rm = FALSE,
-  names = TRUE,
-  names_format = function(p) paste0(round(p * 100), "\%")
-)
+wt_quantile(x, wt, n, probs, na.rm = FALSE, names = TRUE)
 
-wt_quantile_df(x, wt, n, probs, na.rm = FALSE)
+wt_quantile_df(x, wt, n, probs, na.rm = FALSE, names = TRUE)
 }
 \arguments{
 \item{x}{A logical or numeric vector.}
@@ -43,12 +35,9 @@ to be produced:
 less than 1.
 }}
 
-\item{names}{If \code{TRUE}, the result will have names of the form specified in
-\code{names_format}.}
-
-\item{names_format}{A function or formula to transform the probabilities into
-a vector of names. Default is \verb{\\(p) paste0(round(p * 100, 1), "\%")}. Only
-used when \code{names} is \code{TRUE}.}
+\item{names}{Either \code{TRUE}, \code{FALSE}, or a function or formula to transform
+the probabilities into a vector of names. If \code{TRUE}, the result will have
+names of same form as the names attribute returned by \code{\link[stats:quantile]{stats::quantile()}}.}
 }
 \value{
 \itemize{
@@ -102,6 +91,6 @@ acs |>
 Hyndman, R. J. and Fan, Y. (1996) Sample quantiles in statistical packages,
 American Statistician 50, 361–365. doi:10.2307/2684934.
 
-StataCorp (2023) pctile — Create variable containing percentile, Stata 18
+StataCorp (2025) pctile — Create variable containing percentiles, Stata 18
 Base Reference Manual, College Station, TX: Stata Press.
 }
